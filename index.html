@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE・Instagram 活用支援室 | 小規模事業者向け活用相談</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== DESIGN SYSTEM ===== */
+    :root {
+      --bg:        #ffffff;
+      --bg2:       #fafafa;
+      --bg3:       #f3f4f8;
+      --text:      #1a1a2e;
+      --muted:     #6b6b8a;
+      --line:      #06C755;
+      --line-dark: #04a044;
+      --line-bg:   #e8faf0;
+      --ig1:       #833AB4;
+      --ig2:       #C13584;
+      --ig3:       #F77737;
+      --ig-grad:   linear-gradient(135deg, #833AB4 0%, #C13584 50%, #F77737 100%);
+      --border:    #e8e8f0;
+      --shadow-sm: 0 2px 8px rgba(26,26,46,0.06);
+      --shadow-md: 0 4px 24px rgba(26,26,46,0.10);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    ul, ol { list-style: none; }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== SECTION ===== */
+    section { padding: 96px 0; }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 48px;
+    }
+    .section-title span {
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--line);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-line:hover { background: var(--line-dark); transform: translateY(-1px); }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ig-grad);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-ig:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      padding: 15px 28px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ===== IMG PLACEHOLDER ===== */
+    .img-block {
+      background: var(--bg3);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c0c0d0;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== IG GRADIENT BORDER ===== */
+    .ig-border {
+      border-radius: calc(var(--radius-lg) + 2px);
+      padding: 2px;
+      background: var(--ig-grad);
+    }
+    .ig-border-inner {
+      background: var(--bg3);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c0c0d0;
+      font-size: 12px;
+    }
+
+    /* ========================================
+       HEADER
+    ======================================== */
+    #header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--ig-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark-inner {
+      width: 14px;
+      height: 14px;
+      background: var(--line);
+      border-radius: 3px;
+    }
+    .header-nav {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-nav a:hover { color: var(--text); }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-nav-line {
+      background: var(--line);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+    }
+
+    /* ========================================
+       HERO
+    ======================================== */
+    #hero {
+      padding: 96px 0 80px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-deco {
+      position: absolute;
+      inset: 0;
+      background: var(--ig-grad);
+      opacity: 0.035;
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box, var(--ig-grad) border-box;
+      color: var(--ig2);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+    }
+    .hero-h1 {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .hero-h1 .line-word { color: var(--line); }
+    .hero-h1 .ig-word {
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .hero-quote {
+      background: var(--bg3);
+      border-left: 3px solid transparent;
+      border-image: var(--ig-grad) 1;
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+    .hero-quote p + p { margin-top: 4px; }
+    .hero-arrow {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0 28px;
+    }
+    .hero-resolve {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 36px;
+    }
+    .hero-resolve em {
+      font-style: normal;
+      border-bottom: 2px solid var(--line);
+    }
+    .hero-cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-img-wrap {
+      position: relative;
+    }
+    .hero-img-border {
+      border-radius: calc(var(--radius-xl) + 3px);
+      padding: 3px;
+      background: var(--ig-grad);
+      box-shadow: var(--shadow-md);
+    }
+    .hero-img {
+      width: 100%;
+      height: 340px;
+      border-radius: var(--radius-xl);
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c0c0d0;
+      font-size: 13px;
+    }
+    .hero-sns-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+    .sns-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sns-badge-line {
+      background: var(--line-bg);
+      color: var(--line-dark);
+      border: 1px solid rgba(6,199,85,0.25);
+    }
+    .sns-badge-ig {
+      background: linear-gradient(135deg, rgba(131,58,180,0.08), rgba(247,119,55,0.08));
+      color: var(--ig2);
+      border: 1px solid rgba(193,53,132,0.2);
+    }
+
+    /* ========================================
+       PAIN POINTS
+    ======================================== */
+    #pain {
+      background: var(--bg3);
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .pain-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+    .pain-item:hover { box-shadow: var(--shadow-md); }
+    .pain-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--ig-grad);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pain-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 4px;
+    }
+
+    /* ========================================
+       SERVICES
+    ======================================== */
+    #service {
+      background: var(--bg);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      background: var(--bg);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .service-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--ig-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .service-icon-wrap.is-line {
+      background: var(--line);
+    }
+    .service-icon-wrap.is-both {
+      background: linear-gradient(135deg, var(--line) 0%, var(--ig2) 100%);
+    }
+    .service-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+    .service-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .service-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      min-height: 40px;
+    }
+    .service-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+    .service-list li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 5px 0;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .service-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+    }
+    .service-list.is-line li::before { background: var(--line); }
+    .service-list.is-both li::before {
+      background: linear-gradient(135deg, var(--line) 0%, var(--ig2) 100%);
+    }
+
+    /* SNS preview */
+    .sns-preview-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .sns-preview-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .sns-preview-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .sns-preview-header.ig-header {
+      background: linear-gradient(135deg, rgba(131,58,180,0.06), rgba(247,119,55,0.06));
+    }
+    .sns-preview-header.line-header {
+      background: var(--line-bg);
+    }
+    .sns-preview-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .sns-preview-body {
+      padding: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sns-preview-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      background: var(--bg3);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #bbb;
+    }
+    .sns-preview-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ========================================
+       VALUES
+    ======================================== */
+    #values {
+      background: var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+    .values-deco {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+      opacity: 0.05;
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+    }
+    #values .section-title { color: #fff; margin-bottom: 48px; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .value-card {
+      border-radius: var(--radius-md);
+      padding: 28px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.2s;
+    }
+    .value-card:hover { background: rgba(255,255,255,0.08); }
+    .value-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .value-card-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--line);
+      letter-spacing: 0.12em;
+    }
+    .value-card-bar {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    .value-card-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .value-card-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+    }
+
+    /* ========================================
+       PRICING
+    ======================================== */
+    #pricing {
+      background: var(--bg3);
+    }
+    .pricing-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .pricing-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pricing-group-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .pricing-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-right: 8px;
+    }
+    .pricing-tag-ig { background: linear-gradient(135deg, rgba(131,58,180,0.12), rgba(247,119,55,0.12)); color: var(--ig2); }
+    .pricing-tag-line { background: var(--line-bg); color: var(--line-dark); }
+    .pricing-tag-set { background: rgba(26,26,46,0.06); color: var(--text); }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pricing-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .is-line-card .pricing-card-accent { background: var(--line); }
+    .is-ig-card .pricing-card-accent { background: var(--ig-grad); }
+    .is-set-card .pricing-card-accent {
+      background: linear-gradient(90deg, var(--line), var(--ig2));
+    }
+    .pricing-card-consult .pricing-card-accent { background: var(--border); }
+    .pricing-card-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .pricing-card-price {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-card-price .unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .pricing-card-price .free {
+      color: var(--line);
+    }
+    .pricing-card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    /* 相談カード 2列 */
+    .pricing-cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .pricing-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+    .pricing-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ========================================
+       FLOW
+    ======================================== */
+    #flow {
+      background: var(--bg);
+    }
+    .flow-track {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+    }
+    .flow-track::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(10% + 18px);
+      right: calc(10% + 18px);
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      padding: 0 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .flow-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--muted);
+      margin: 0 auto 16px;
+      transition: background 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+    .flow-step:nth-child(1) .flow-circle { background: linear-gradient(135deg, rgba(131,58,180,0.12), rgba(247,119,55,0.12)); color: var(--ig1); border-color: rgba(131,58,180,0.3); }
+    .flow-step:nth-child(2) .flow-circle { background: linear-gradient(135deg, rgba(193,53,132,0.12), rgba(247,119,55,0.12)); color: var(--ig2); border-color: rgba(193,53,132,0.3); }
+    .flow-step:nth-child(3) .flow-circle { background: linear-gradient(135deg, rgba(193,53,132,0.12), rgba(247,119,55,0.12)); color: var(--ig2); border-color: rgba(193,53,132,0.3); }
+    .flow-step:nth-child(4) .flow-circle { background: linear-gradient(135deg, rgba(6,199,85,0.1), rgba(4,160,68,0.1)); color: var(--line-dark); border-color: rgba(6,199,85,0.4); }
+    .flow-step:nth-child(5) .flow-circle { background: var(--line-bg); color: var(--line-dark); border-color: rgba(6,199,85,0.5); }
+    .flow-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .flow-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ========================================
+       Q&A
+    ======================================== */
+    #qa {
+      background: var(--bg3);
+    }
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qa-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .qa-q {
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .qa-q-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ig-grad);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qa-q-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+      padding-top: 3px;
+      line-height: 1.5;
+    }
+    .qa-a {
+      padding: 0 24px 20px 66px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ========================================
+       ABOUT
+    ======================================== */
+    #about {
+      background: var(--bg);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .about-photo-wrap {
+      position: sticky;
+      top: 96px;
+    }
+    .about-photo-border {
+      border-radius: calc(var(--radius-xl) + 3px);
+      padding: 3px;
+      background: var(--ig-grad);
+      margin-bottom: 16px;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: var(--radius-xl);
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #c0c0d0;
+    }
+    .about-sns {
+      display: flex;
+      gap: 8px;
+    }
+    .about-sns-btn {
+      flex: 1;
+      padding: 8px 0;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+    }
+    .about-sns-btn.ig { background: var(--ig-grad); color: #fff; }
+    .about-sns-btn.line { background: var(--line); color: #fff; }
+    .about-name {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .about-kana {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+    }
+    .about-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 28px;
+    }
+    .about-voice {
+      background: var(--bg3);
+      border-left: 3px solid transparent;
+      border-image: var(--ig-grad) 1;
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 24px;
+    }
+    .about-voice p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .about-voice p + p { margin-top: 4px; }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .about-tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1.5px solid transparent;
+    }
+    .about-tag.ig { background: linear-gradient(135deg, rgba(131,58,180,0.08), rgba(247,119,55,0.08)); color: var(--ig2); border-color: rgba(193,53,132,0.2); }
+    .about-tag.line { background: var(--line-bg); color: var(--line-dark); border-color: rgba(6,199,85,0.25); }
+    .about-tag.neutral { background: var(--bg3); color: var(--muted); border-color: var(--border); }
+
+    /* ========================================
+       CONTACT
+    ======================================== */
+    #contact {
+      background: var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-deco {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+      opacity: 0.07;
+      bottom: -200px;
+      left: -100px;
+      pointer-events: none;
+    }
+    #contact .section-eyebrow { margin-bottom: 12px; }
+    #contact .section-title { color: #fff; }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-lead {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+    }
+    .badge-required {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--ig-grad);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .badge-optional {
+      font-size: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.4);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus { border-color: var(--line); }
+    .form-select option { background: #1a1a2e; color: #fff; }
+    .form-textarea { height: 120px; resize: vertical; }
+    .form-privacy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .form-privacy a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: underline;
+    }
+    .form-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .form-checkbox input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--line);
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--line);
+      color: #fff;
+      border: none;
+      padding: 18px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--line-dark); }
+    /* Google Forms wrap */
+    .gform-wrap {
+      background: #fff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+    /* contact right */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-info-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .contact-info-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .contact-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 13px;
+    }
+    .contact-info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-info-key { color: rgba(255,255,255,0.4); width: 90px; flex-shrink: 0; }
+    .contact-info-val { color: rgba(255,255,255,0.85); font-weight: 500; }
+    .contact-info-val.is-free { color: var(--line); font-weight: 700; font-size: 15px; }
+    .contact-channels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .contact-channel-btn {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .contact-channel-btn.line { background: var(--line); color: #fff; }
+    .contact-channel-btn.ig { background: var(--ig-grad); color: #fff; }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    footer {
+      background: #111120;
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ig-grad);
+      opacity: 0.8;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+      .container { padding: 0 20px; }
+      .section-title { font-size: 24px; margin-bottom: 32px; }
+
+      /* header */
+      .header-nav { display: none; }
+      .header-inner { padding: 0 20px; }
+      .logo { font-size: 12px; }
+
+      /* hero */
+      #hero { padding: 56px 0 48px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero-h1 { font-size: 32px; }
+      .hero-h2 { font-size: 17px; }
+      .hero-cta-group { flex-direction: column; }
+      .btn-line, .btn-ig { width: 100%; justify-content: center; }
+      .hero-img { height: 240px; }
+
+      /* pain */
+      .pain-grid { grid-template-columns: 1fr; }
+
+      /* services */
+      .service-grid { grid-template-columns: 1fr; }
+      .sns-preview-row { grid-template-columns: 1fr; }
+
+      /* values */
+      .values-grid { grid-template-columns: 1fr; }
+
+      /* pricing */
+      .pricing-cards { grid-template-columns: 1fr; }
+      .pricing-cards-2 { grid-template-columns: 1fr; }
+
+      /* flow */
+      .flow-track {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+      }
+      .flow-track::before { display: none; }
+      .flow-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        text-align: left;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .flow-step:last-child { border-bottom: none; }
+      .flow-circle { margin: 0; flex-shrink: 0; width: 48px; height: 48px; }
+
+      /* about */
+      .about-inner { grid-template-columns: 1fr; gap: 32px; }
+      .about-photo-wrap { position: static; display: flex; gap: 16px; align-items: center; }
+      .about-photo-border { margin-bottom: 0; width: 120px; flex-shrink: 0; }
+      .about-photo { aspect-ratio: 1; }
+      .about-sns { flex-direction: column; }
+
+      /* contact */
+      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+
+      /* footer */
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-links { gap: 16px; }
+    }
+
+    @media (max-width: 375px) {
+      .hero-h1 { font-size: 26px; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================
+     HEADER
+======================================== -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <img src="logo.png" alt="LINE・Instagram 活動支援室" style="height:40px; width:auto; display:block;">
+    </div>
+    <nav class="header-nav">
+      <a href="#service">できること</a>
+      <a href="#pricing">料金</a>
+      <a href="#flow">流れ</a>
+      <a href="#about">自己紹介</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+    <div class="header-cta">
+      <a href="#contact" class="btn-nav-line">無料相談する</a>
+    </div>
+  </div>
+</header>
+
+<!-- ========================================
+     HERO
+======================================== -->
+<section id="hero">
+  <div class="hero-bg-deco"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          小規模事業者向け
+        </div>
+        <h1 class="hero-h1">
+          <span class="line-word">LINE</span>・<span class="ig-word">Instagram</span>
+        </h1>
+        <p class="hero-h2">活用相談</p>
+        <div class="hero-quote">
+          <p>「何を発信していいか分からない」</p>
+          <p>「LINEが何に使えるか分からない」</p>
+        </div>
+        <div class="hero-arrow">↓</div>
+        <p class="hero-resolve">
+          そんな状態から、まずは<em>整理するところ</em>から<br>一緒に進めます。
+        </p>
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn-line">✉ 無料相談する（30分）</a>
+          <a href="#service" class="btn-ghost">できることを見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     PAIN POINTS
+======================================== -->
+<section id="pain">
+  <div class="container">
+    <div class="section-eyebrow">Pain Points</div>
+    <h2 class="section-title">こんなお悩み<span>ありませんか</span></h2>
+    <div class="pain-grid">
+      <div class="pain-item">
+        <div class="pain-icon">?</div>
+        <p class="pain-text">Instagramで何を発信したらいいかわからない</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">?</div>
+        <p class="pain-text">投稿しても来店や問い合わせにつながらない</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">?</div>
+        <p class="pain-text">LINEが何に使えるかわからない</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">?</div>
+        <p class="pain-text">予約や問い合わせ対応がバラバラ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     SERVICES
+======================================== -->
+<section id="service">
+  <div class="container">
+    <div class="section-eyebrow">Services</div>
+    <h2 class="section-title">このサービスで<span>できること</span></h2>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <div class="service-icon">📸</div>
+          </div>
+          <div class="service-num">01</div>
+        </div>
+        <div class="service-title">Instagramの発信整理</div>
+        <div class="service-desc">何を・どう発信するか迷わない状態をつくるための初期設計です。</div>
+        <div class="service-divider"></div>
+        <ul class="service-list">
+          <li>発信テーマの整理</li>
+          <li>プロフィール改善</li>
+          <li>投稿内容の方向性設計</li>
+          <li>フィード・リール・ストーリーズの使い分け</li>
+          <li>投稿改善アドバイス</li>
+          <li>表紙や見せ方のデザイン相談</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-top">
+          <div class="service-icon-wrap is-line">
+            <div class="service-icon">💬</div>
+          </div>
+          <div class="service-num">02</div>
+        </div>
+        <div class="service-title">LINE公式アカウントの初期設計</div>
+        <div class="service-desc">友だち追加後の案内や、問い合わせ・予約・再来店につながる流れを整えます。</div>
+        <div class="service-divider"></div>
+        <ul class="service-list is-line">
+          <li>あいさつメッセージ設計</li>
+          <li>リッチメニュー作成</li>
+          <li>自動応答の初期設定</li>
+          <li>問い合わせ導線の整理</li>
+          <li>予約・来店前相談の導線設計</li>
+          <li>業種に合わせた活用方法の提案</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-top">
+          <div class="service-icon-wrap is-both">
+            <div class="service-icon">🔗</div>
+          </div>
+          <div class="service-num">03</div>
+        </div>
+        <div class="service-title">集客と連絡の流れの整理</div>
+        <div class="service-desc">InstagramとLINEを別々に考えるのではなく、見つけてもらってから来店につながるまでを整理します。</div>
+        <div class="service-divider"></div>
+        <ul class="service-list is-both">
+          <li>InstagramからLINEへの導線整理</li>
+          <li>問い合わせの受け皿づくり</li>
+          <li>再来店・既存客フォローの設計</li>
+          <li>現場で無理なく回せる運用方法の提案</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SNS Preview -->
+    <div class="sns-preview-row">
+      <a href="https://www.instagram.com/gpcycle_oota/" target="_blank" rel="noopener noreferrer" class="sns-preview-card" style="text-decoration:none; color:inherit; display:block;">
+        <div class="sns-preview-header ig-header">
+          <div class="sns-preview-dot" style="background: var(--ig-grad); border-radius: 50%; width:10px;height:10px;"></div>
+          Instagram（運用サンプル）　→ クリックで開く
+        </div>
+        <div class="sns-preview-body">
+          <img src="instagram-qr.png" alt="Instagram QRコード" style="width:72px; height:72px; object-fit:contain; border-radius:6px; flex-shrink:0;">
+          <div class="sns-preview-text">実際に運用しているアカウントのサンプルです。投稿の雰囲気や、フィードの見せ方などの参考にご覧ください。QRコードからもアクセスできます。</div>
+        </div>
+      </a>
+      <a href="https://line.me/R/ti/p/@853aoqiz?ts=03301004&oat_content=url" target="_blank" rel="noopener noreferrer" class="sns-preview-card" style="text-decoration:none; color:inherit; display:block;">
+        <div class="sns-preview-header line-header">
+          <div class="sns-preview-dot" style="background: var(--line); border-radius: 50%; width:10px;height:10px;"></div>
+          LINE公式アカウント（デモ）　→ クリックで友だち追加
+        </div>
+        <div class="sns-preview-body">
+          <img src="line-qr.png" alt="LINE QRコード" style="width:72px; height:72px; object-fit:contain; border-radius:6px; flex-shrink:0;">
+          <div class="sns-preview-text">デモアカウントを友だち追加して、リッチメニューや自動応答の実例を体験できます。QRコードからもアクセスできます。</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     VALUES
+======================================== -->
+<section id="values">
+  <div class="values-deco"></div>
+  <div class="container">
+    <div class="section-eyebrow">Values</div>
+    <h2 class="section-title">大切にしていること</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-card-top">
+          <div class="value-card-num">01</div>
+          <div class="value-card-bar"></div>
+        </div>
+        <div class="value-card-title">いきなり機能を勧めない</div>
+        <div class="value-card-text">LINEやInstagramを導入すること自体が目的ではありません。まずは今の課題を整理し、必要なものだけを選びます。</div>
+      </div>
+      <div class="value-card">
+        <div class="value-card-top">
+          <div class="value-card-num">02</div>
+          <div class="value-card-bar"></div>
+        </div>
+        <div class="value-card-title">小規模事業者でも続けやすい形</div>
+        <div class="value-card-text">毎日投稿や複雑な運用を前提にしません。少人数でも回しやすいことを重視します。</div>
+      </div>
+      <div class="value-card">
+        <div class="value-card-top">
+          <div class="value-card-num">03</div>
+          <div class="value-card-bar"></div>
+        </div>
+        <div class="value-card-title">見た目だけで終わらせない</div>
+        <div class="value-card-text">きれいに作るだけでなく、問い合わせや来店につながる流れまで考えます。</div>
+      </div>
+      <div class="value-card">
+        <div class="value-card-top">
+          <div class="value-card-num">04</div>
+          <div class="value-card-bar"></div>
+        </div>
+        <div class="value-card-title">わかりにくい言葉を使わない</div>
+        <div class="value-card-text">専門用語を並べるのではなく、現場で使いやすい形でご提案します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     PRICING
+======================================== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">料金<span>メニュー</span></h2>
+    <div class="pricing-groups">
+
+      <!-- 相談 -->
+      <div>
+        <div class="pricing-group-title">相談・整理</div>
+        <div class="pricing-cards-2">
+          <div class="pricing-card pricing-card-consult">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">初回相談</div>
+            <div class="pricing-card-price"><span class="free">無料</span></div>
+            <div class="pricing-card-desc">30分 / Google Meetのみ<br>現状確認・課題整理・方向性のご提案</div>
+          </div>
+          <div class="pricing-card pricing-card-consult">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">しっかり相談（90分）</div>
+            <div class="pricing-card-price">11,000<span class="unit">円</span></div>
+            <div class="pricing-card-desc">対面・Google Meet<br>現状確認、課題整理、方向性のご提案</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div>
+        <div class="pricing-group-title"><span class="pricing-tag pricing-tag-ig">Instagram</span> 発信設計</div>
+        <div class="pricing-cards">
+          <div class="pricing-card is-ig-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">プロフィール・発信設計</div>
+            <div class="pricing-card-price">55,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">何を発信するか迷わない状態をつくるための初期設計</div>
+          </div>
+          <div class="pricing-card is-ig-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">投稿改善アドバイス</div>
+            <div class="pricing-card-price">22,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">現在の投稿を分析し、改善ポイントをご提案</div>
+          </div>
+          <div class="pricing-card is-ig-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">月次サポート</div>
+            <div class="pricing-card-price">33,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">継続的な改善・見直しをサポート</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINE -->
+      <div>
+        <div class="pricing-group-title"><span class="pricing-tag pricing-tag-line">LINE</span> 初期設計</div>
+        <div class="pricing-cards">
+          <div class="pricing-card is-line-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">LINE初期構築ライト</div>
+            <div class="pricing-card-price">55,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">問い合わせや予約、再来店につながるLINEの土台を整えます</div>
+          </div>
+          <div class="pricing-card is-line-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">LINE初期構築スタンダード</div>
+            <div class="pricing-card-price">88,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">より充実したリッチメニューと導線設計を含むプラン</div>
+          </div>
+          <div class="pricing-card is-line-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">導線設計込みプラン</div>
+            <div class="pricing-card-price">132,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">集客から接客・再来店まで一貫した導線を設計</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- セット -->
+      <div>
+        <div class="pricing-group-title"><span class="pricing-tag pricing-tag-set">セット</span> まとめて整える</div>
+        <div class="pricing-cards-2">
+          <div class="pricing-card is-set-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">Instagram設計 + LINE初期設計</div>
+            <div class="pricing-card-price">110,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">InstagramとLINEをつなげて、集客から接点づくりまでまとめて整えます</div>
+          </div>
+          <div class="pricing-card is-set-card">
+            <div class="pricing-card-accent"></div>
+            <div class="pricing-card-name">集客導線まとめて改善</div>
+            <div class="pricing-card-price">165,000<span class="unit">円〜</span></div>
+            <div class="pricing-card-desc">集客から問い合わせ・来店・再来店までのフルサポート</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="pricing-note">※ 内容や業種、必要な範囲によって変動します。まずは現状を確認したうえで、必要な内容だけをご提案します。</p>
+    <div class="pricing-cta">
+      <a href="#contact" class="btn-line">まずは無料相談する（30分）</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     FLOW
+======================================== -->
+<section id="flow">
+  <div class="container">
+    <div class="section-eyebrow">Process</div>
+    <h2 class="section-title">ご相談から<span>進行までの流れ</span></h2>
+    <div class="flow-track">
+      <div class="flow-step">
+        <div class="flow-circle">1</div>
+        <div class="flow-title">ヒアリング</div>
+        <div class="flow-text">今の集客方法、問い合わせの流れ、発信状況、困っていることをお聞きします。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">2</div>
+        <div class="flow-title">課題整理</div>
+        <div class="flow-text">どこで止まっているのか、何が手間になっているのかを整理します。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">3</div>
+        <div class="flow-title">ご提案</div>
+        <div class="flow-text">Instagram・LINE、または両方の中から必要な支援内容をご提案します。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">4</div>
+        <div class="flow-title">制作・設計</div>
+        <div class="flow-text">必要に応じて初期構築、導線整備、デザイン制作を進めます。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">5</div>
+        <div class="flow-title">運用サポート</div>
+        <div class="flow-text">導入後の改善や見直しも継続してご相談いただけます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     Q&A
+======================================== -->
+<section id="qa">
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">よくある<span>質問</span></h2>
+    <div class="qa-list">
+
+      <div class="qa-item">
+        <div class="qa-q">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">LINEもInstagramもまったく詳しくないのですが大丈夫ですか</div>
+        </div>
+        <div class="qa-a">大丈夫です。詳しい人向けの話ではなく、今の状況に合わせて必要なところから整理します。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">まだ何に困っているかうまく言語化できません</div>
+        </div>
+        <div class="qa-a">問題ないです。相談の中で、どこが詰まっているのかを一緒に整理します。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">投稿作成やデザイン制作もお願いできますか</div>
+        </div>
+        <div class="qa-a">対応可能です。必要な範囲に応じてご提案します。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">小さなお店や個人事業でも相談できますか</div>
+        </div>
+        <div class="qa-a">もちろん可能です。小規模事業者向けの現実的な運用を前提にしています。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">無理にLINEやInstagram導入を勧められることはありますか</div>
+        </div>
+        <div class="qa-a">ありません。状況によっては、今はやらない方がいいとお伝えすることもあります。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     ABOUT
+======================================== -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">About</div>
+    <h2 class="section-title">自己<span>紹介</span></h2>
+    <div class="about-inner">
+      <div class="about-photo-wrap">
+        <div class="about-photo-border">
+          <img src="photo1.jpg" alt="田野井 健" style="width:100%; aspect-ratio:1; object-fit:cover; object-position:center top; border-radius:var(--radius-xl); display:block;">
+        </div>
+      </div>
+      <div>
+        <div class="about-name">田野井 健</div>
+        <div class="about-kana">TANOI MASARU</div>
+        <div class="about-body">
+          地元の小規模事業者向けに、Instagramの発信設計やLINE公式アカウントの導線づくり、問い合わせ・予約の流れの整理を行っています。<br><br>
+          見た目を整えるだけでなく、実際に使いやすく、現場で無理なく回せることを大切にしています。<br><br>
+          デザイン制作にも対応しているため、導入から見せ方まで一貫してサポート可能です。
+        </div>
+        <div class="about-voice">
+          <p>「何を発信したらいいかわからない」</p>
+          <p>「LINEをどう使えばいいかわからない」</p>
+          <p style="margin-top:8px; font-size:13px;">そんな整理前の状態からご相談いただけます。</p>
+        </div>
+        <div class="about-tags">
+          <span class="about-tag ig">Instagram発信設計</span>
+          <span class="about-tag line">LINE公式アカウント</span>
+          <span class="about-tag neutral">小規模事業者支援</span>
+          <span class="about-tag neutral">デザイン制作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     CONTACT
+======================================== -->
+<section id="contact">
+  <div class="contact-deco"></div>
+  <div class="container">
+    <div class="section-eyebrow">Contact</div>
+    <h2 class="section-title">お問い<span>合わせ</span></h2>
+    <div class="contact-inner">
+
+      <!-- FORM：Googleフォーム埋め込み -->
+      <div>
+        <p class="contact-lead">ご相談やご質問など、下記フォームよりお気軽にご相談ください。</p>
+
+        <!-- ================================================
+          【Googleフォームの埋め込み手順】
+          1. forms.google.com でフォームを作成
+          2. 右上「送信」→ 「<>（埋め込み）」タブ
+          3. 「コピー」を押して iframe コードを取得
+          4. 下の src="★ここにURLを貼る★" を書き換えて保存
+          例: src="https://docs.google.com/forms/d/e/XXXXXXXX/viewform?embedded=true"
+          ================================================ -->
+        <div class="gform-wrap">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSc1qS8-MBZq6YOsdZqD8XqTkWdj8RGJ1Cz9qxZL3DF29wxgpQ/viewform?embedded=true"
+            width="100%"
+            height="820"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="お問い合わせフォーム"
+            style="border-radius: var(--radius-md); display:block;"
+            loading="lazy"
+          >読み込んでいます…</iframe>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="contact-info">
+        <div class="contact-info-card">
+          <div class="contact-info-card-title">無料相談について</div>
+          <div class="contact-info-row">
+            <div class="contact-info-key">費用</div>
+            <div class="contact-info-val is-free">無料</div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-info-key">所要時間</div>
+            <div class="contact-info-val">30分</div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-info-key">形式</div>
+            <div class="contact-info-val">Google Meet（オンライン）</div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-info-key">内容</div>
+            <div class="contact-info-val">現状確認・課題整理・方向性ご提案</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="logo.png" alt="LINE・Instagram 活動支援室" style="height:32px; width:auto; display:block; opacity:0.8;">
+      </div>
+      <div class="footer-links">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#contact">お問い合わせ</a>
+      </div>
+      <div class="footer-copy">© 2025 田野井 健. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

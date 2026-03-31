@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【ワイヤーフレーム】LINE・Instagram 活用支援室</title>
+  <style>
+    /* ===== リセット & ベース ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      color: #111;
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    /* ===== ワイヤーフレーム注釈ラベル ===== */
+    .wf-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      color: #999;
+      border: 1px dashed #ccc;
+      padding: 2px 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ===== プレースホルダー画像 ===== */
+    .img-placeholder {
+      background: #e8e8e8;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== コンテナ ===== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== セクション共通 ===== */
+    section {
+      padding: 80px 0;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1.4;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #111;
+      padding-bottom: 12px;
+    }
+    .section-alt { background: #f5f5f5; }
+
+    /* ===== ヘッダー ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 16px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 13px;
+    }
+    .nav-links a { color: #111; text-decoration: none; }
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 2px solid #111;
+      background: #111;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+    .btn-outline {
+      background: #fff;
+      color: #111;
+    }
+    .btn-lg {
+      padding: 16px 40px;
+      font-size: 15px;
+    }
+
+    /* ===== ヒーロー ===== */
+    #hero {
+      padding: 100px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid #111;
+      padding: 4px 12px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: 36px;
+      font-weight: bold;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+    .hero-subtitle {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      height: 320px;
+    }
+
+    /* ===== お悩み ===== */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .pain-item {
+      border: 1px solid #bbb;
+      padding: 20px 24px;
+      background: #fff;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pain-icon {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #111;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    /* ===== できること ===== */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      border: 1px solid #ccc;
+      padding: 24px;
+      background: #fff;
+    }
+    .service-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ccc;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .service-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    .service-list {
+      list-style: none;
+      font-size: 13px;
+      color: #444;
+    }
+    .service-list li {
+      padding: 5px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: #999;
+    }
+
+    /* ===== 大切にしていること ===== */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .value-item {
+      border-left: 3px solid #111;
+      padding: 16px 20px;
+      background: #fff;
+    }
+    .value-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .value-text {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* ===== 料金 ===== */
+    .pricing-category {
+      margin-bottom: 48px;
+    }
+    .pricing-category-title {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 16px;
+      background: #111;
+      color: #fff;
+      margin-bottom: 0;
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #ccc;
+    }
+    .pricing-table th, .pricing-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+    .pricing-table th { background: #f0f0f0; width: 50%; }
+    .pricing-note {
+      font-size: 12px;
+      color: #777;
+      margin-top: 12px;
+    }
+
+    /* ===== フロー ===== */
+    .flow-steps {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      padding: 24px 16px;
+      border: 1px solid #ccc;
+      background: #fff;
+      position: relative;
+    }
+    .flow-step + .flow-step { border-left: none; }
+    .flow-step::after {
+      content: '▶';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: #999;
+      z-index: 1;
+    }
+    .flow-step:last-child::after { display: none; }
+    .flow-num {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ccc;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .flow-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .flow-text {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ===== Q&A ===== */
+    .qa-list { display: flex; flex-direction: column; gap: 0; }
+    .qa-item {
+      border: 1px solid #ddd;
+      border-bottom: none;
+    }
+    .qa-item:last-child { border-bottom: 1px solid #ddd; }
+    .qa-question {
+      padding: 18px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+    }
+    .qa-q-badge {
+      width: 24px;
+      height: 24px;
+      background: #111;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .qa-answer {
+      padding: 16px 20px 18px 56px;
+      font-size: 13px;
+      color: #555;
+      background: #f9f9f9;
+      border-top: 1px solid #ddd;
+    }
+
+    /* ===== 自己紹介 ===== */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-photo {
+      height: 200px;
+      width: 200px;
+    }
+    .about-name {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .about-name-kana {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 20px;
+      letter-spacing: 0.1em;
+    }
+    .about-text { font-size: 14px; color: #444; line-height: 1.8; }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .about-tag {
+      border: 1px solid #bbb;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* ===== お問い合わせ ===== */
+    #contact { background: #111; color: #fff; }
+    #contact .section-title { border-bottom-color: #fff; color: #fff; }
+    #contact .section-label { color: #aaa; }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .contact-lead {
+      font-size: 14px;
+      color: #ccc;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #ddd;
+    }
+    .required-badge {
+      font-size: 10px;
+      background: #fff;
+      color: #111;
+      padding: 1px 6px;
+      font-weight: bold;
+    }
+    .optional-badge {
+      font-size: 10px;
+      border: 1px solid #555;
+      color: #aaa;
+      padding: 1px 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 14px;
+    }
+    .form-select {
+      width: 100%;
+      padding: 12px;
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 14px;
+    }
+    .form-textarea {
+      width: 100%;
+      padding: 12px;
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 14px;
+      height: 120px;
+      resize: vertical;
+    }
+    .form-privacy {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+    .form-privacy a { color: #ccc; }
+    .btn-white {
+      background: #fff;
+      color: #111;
+      border-color: #fff;
+    }
+    .contact-info-box {
+      padding: 24px;
+      border: 1px solid #333;
+    }
+    .contact-info-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #ccc;
+      margin-bottom: 16px;
+    }
+    .contact-info-item {
+      font-size: 13px;
+      color: #aaa;
+      padding: 10px 0;
+      border-bottom: 1px solid #333;
+    }
+    .contact-info-item:last-child { border-bottom: none; }
+
+    /* ===== フッター ===== */
+    footer {
+      background: #222;
+      color: #aaa;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* ===== ワイヤーフレーム注釈バー ===== */
+    .wf-note-bar {
+      background: #fffbe6;
+      border: 1px solid #ffe58f;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: #7d5b00;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    /* ===== SNSサンプルプレビュー ===== */
+    .sns-preview-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .sns-preview-item {
+      flex: 1;
+      border: 1px solid #ccc;
+      padding: 16px;
+      background: #fff;
+    }
+    .sns-preview-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .sns-preview-thumb {
+      height: 80px;
+      background: #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* ===== レスポンシブ（768px以下 = スマホ・タブレット） ===== */
+    @media (max-width: 768px) {
+
+      /* セクション余白を縮小 */
+      section { padding: 56px 0; }
+      .section-title { font-size: 22px; margin-bottom: 28px; }
+
+      /* ヘッダー：ナビを非表示、ロゴ＋CTAのみ */
+      .nav-links { display: none; }
+      .header-inner { justify-content: space-between; }
+      .logo { font-size: 13px; }
+      .btn { padding: 8px 16px; font-size: 12px; }
+
+      /* ヒーロー：縦1列 */
+      #hero { padding: 56px 0; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-title { font-size: 26px; }
+      .hero-image { height: 200px; }
+      .hero-cta-group { flex-direction: column; }
+      .btn-lg { padding: 14px 24px; font-size: 14px; text-align: center; }
+
+      /* お悩み：縦1列 */
+      .pain-grid { grid-template-columns: 1fr; }
+
+      /* できること：縦1列 */
+      .service-grid { grid-template-columns: 1fr; }
+
+      /* SNSプレビュー：縦1列 */
+      .sns-preview-row { flex-direction: column; }
+
+      /* 大切にしていること：縦1列 */
+      .value-grid { grid-template-columns: 1fr; }
+
+      /* 料金テーブル：横スクロール or 縦並び */
+      .pricing-table th,
+      .pricing-table td {
+        display: block;
+        width: 100%;
+      }
+      .pricing-table th {
+        background: #f0f0f0;
+        border-bottom: none;
+      }
+      .pricing-table td {
+        border-top: none;
+        padding-top: 8px;
+        padding-bottom: 16px;
+      }
+
+      /* フロー：横並び→縦並び */
+      .flow-steps { flex-direction: column; gap: 0; }
+      .flow-step { border: 1px solid #ccc; }
+      .flow-step + .flow-step { border-top: none; }
+      .flow-step::after {
+        content: '▼';
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -12px;
+        transform: translateX(-50%);
+      }
+      .flow-step:last-child { margin-bottom: 0; }
+
+      /* 自己紹介：縦1列 */
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .about-photo { width: 140px; height: 140px; }
+
+      /* お問い合わせ：縦1列 */
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* ===== 極小スマホ（375px以下） ===== */
+    @media (max-width: 375px) {
+      .hero-title { font-size: 22px; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ワイヤーフレーム注釈 ===== -->
+<div class="wf-note-bar">
+  【ワイヤーフレーム】 — モノクロ骨格版 / デザイン未適用 / レイアウト・構成の確認用
+</div>
+
+<!-- ===== ヘッダー ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">LINE・Instagram 活用支援室</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#service">できること</a></li>
+        <li><a href="#pricing">料金</a></li>
+        <li><a href="#flow">流れ</a></li>
+        <li><a href="#about">自己紹介</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn">無料相談する</a>
+  </div>
+</header>
+
+<!-- ===== ① ヒーロー ===== -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="wf-label">Hero</div>
+        <div class="hero-badge">小規模事業者向け</div>
+        <h1 class="hero-title">
+          LINE・Instagram<br>
+          活用相談
+        </h1>
+        <p class="hero-subtitle">
+          「何を発信していいか分からない」<br>
+          「LINEが何に使えるか分からない」<br>
+          <br>
+          そんな状態から、まずは<strong>整理するところ</strong>から<br>
+          一緒に進めます。
+        </p>
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn btn-lg">無料相談する（30分）</a>
+          <a href="#service" class="btn btn-outline btn-lg">できることを見る</a>
+        </div>
+      </div>
+      <div>
+        <div class="wf-label">Image / Illustration</div>
+        <div class="img-placeholder hero-image">[ メインビジュアル or イラスト ]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ② お悩み ===== -->
+<section id="pain" class="section-alt">
+  <div class="container">
+    <div class="wf-label">Pain Points</div>
+    <h2 class="section-title">こんなお悩みありませんか</h2>
+    <div class="pain-grid">
+      <div class="pain-item">
+        <div class="pain-icon">!</div>
+        <p>Instagramで何を発信したらいいかわからない</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">!</div>
+        <p>投稿しても来店や問い合わせにつながらない</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">!</div>
+        <p>LINEが何に使えるかわからない</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">!</div>
+        <p>予約や問い合わせ対応がバラバラ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ③ できること ===== -->
+<section id="service">
+  <div class="container">
+    <div class="wf-label">Services</div>
+    <h2 class="section-title">このサービスでできること</h2>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-title">Instagramの発信整理</div>
+        <ul class="service-list">
+          <li>発信テーマの整理</li>
+          <li>プロフィール改善</li>
+          <li>投稿内容の方向性設計</li>
+          <li>フィード・リール・ストーリーズの使い分け</li>
+          <li>投稿改善アドバイス</li>
+          <li>表紙や見せ方のデザイン相談</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-title">LINE公式アカウントの初期設計</div>
+        <p style="font-size:12px;color:#666;margin-bottom:12px;">友だち追加後の案内や、問い合わせ・予約・再来店につながる流れを整えます。</p>
+        <ul class="service-list">
+          <li>あいさつメッセージ設計</li>
+          <li>リッチメニュー作成</li>
+          <li>自動応答の初期設定</li>
+          <li>問い合わせ導線の整理</li>
+          <li>予約や来店前相談の導線設計</li>
+          <li>業種に合わせた活用方法の提案</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-title">集客と連絡の流れの整理</div>
+        <p style="font-size:12px;color:#666;margin-bottom:12px;">InstagramとLINEを別々に考えるのではなく、見つけてもらってから問い合わせ・来店につながるまでを一緒に整理します。</p>
+        <ul class="service-list">
+          <li>InstagramからLINEへの導線整理</li>
+          <li>問い合わせの受け皿づくり</li>
+          <li>再来店や既存客フォローの設計</li>
+          <li>現場で無理なく回せる運用方法の提案</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SNSアカウント例示 -->
+    <div style="margin-top:48px;">
+      <div class="wf-label">SNS Sample Preview</div>
+      <div class="sns-preview-row">
+        <div class="sns-preview-item">
+          <div class="sns-preview-label">Instagram（運用中サンプル）</div>
+          <div class="sns-preview-thumb">[ Instagramアカウント埋め込み or スクリーンショット ]</div>
+        </div>
+        <div class="sns-preview-item">
+          <div class="sns-preview-label">LINE公式アカウント（デモ）</div>
+          <div class="sns-preview-thumb">[ QRコード or 友だち追加ボタン ]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ④ 大切にしていること ===== -->
+<section id="values" class="section-alt">
+  <div class="container">
+    <div class="wf-label">Values</div>
+    <h2 class="section-title">大切にしていること</h2>
+    <div class="value-grid">
+      <div class="value-item">
+        <div class="value-title">いきなり機能を勧めない</div>
+        <div class="value-text">LINEやInstagramを導入すること自体が目的ではありません。まずは今の課題を整理し、必要なものだけを選びます。</div>
+      </div>
+      <div class="value-item">
+        <div class="value-title">小規模事業者でも続けやすい形</div>
+        <div class="value-text">毎日投稿や複雑な運用を前提にしません。少人数でも回しやすいことを重視します。</div>
+      </div>
+      <div class="value-item">
+        <div class="value-title">見た目だけで終わらせない</div>
+        <div class="value-text">きれいに作るだけでなく、問い合わせや来店につながる流れまで考えます。</div>
+      </div>
+      <div class="value-item">
+        <div class="value-title">わかりにくい言葉を使わない</div>
+        <div class="value-text">専門用語を並べるのではなく、現場で使いやすい形でご提案します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ⑤ 料金 ===== -->
+<section id="pricing">
+  <div class="container">
+    <div class="wf-label">Pricing</div>
+    <h2 class="section-title">相談・整理 / 料金メニュー</h2>
+
+    <!-- 相談 -->
+    <div class="pricing-category">
+      <div class="pricing-category-title">相談・整理</div>
+      <table class="pricing-table">
+        <tbody>
+          <tr>
+            <th>初回相談（30分）</th>
+            <td><strong>無料</strong>　（Google Meetのみ）</td>
+          </tr>
+          <tr>
+            <th>90分しっかり相談</th>
+            <td><strong>11,000円</strong>　（対面・Google Meet）</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="pricing-note">※ 現状確認、課題整理、方向性のご提案を行います</p>
+    </div>
+
+    <!-- Instagram -->
+    <div class="pricing-category">
+      <div class="pricing-category-title">Instagram 発信設計</div>
+      <table class="pricing-table">
+        <tbody>
+          <tr>
+            <th>プロフィール・発信設計</th>
+            <td>55,000円〜</td>
+          </tr>
+          <tr>
+            <th>投稿改善アドバイス</th>
+            <td>22,000円〜</td>
+          </tr>
+          <tr>
+            <th>月次サポート</th>
+            <td>33,000円〜</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LINE -->
+    <div class="pricing-category">
+      <div class="pricing-category-title">LINE 初期設計</div>
+      <table class="pricing-table">
+        <tbody>
+          <tr>
+            <th>LINE初期構築ライト</th>
+            <td>55,000円〜</td>
+          </tr>
+          <tr>
+            <th>LINE初期構築スタンダード</th>
+            <td>88,000円〜</td>
+          </tr>
+          <tr>
+            <th>導線設計込みプラン</th>
+            <td>132,000円〜</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- セット -->
+    <div class="pricing-category">
+      <div class="pricing-category-title">セット支援</div>
+      <table class="pricing-table">
+        <tbody>
+          <tr>
+            <th>Instagram設計 + LINE初期設計</th>
+            <td>110,000円〜</td>
+          </tr>
+          <tr>
+            <th>集客導線まとめて改善</th>
+            <td>165,000円〜</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="pricing-note">※ 内容や業種、必要な範囲によって変動します。まずは現状を確認したうえで、必要な内容だけをご提案します。</p>
+
+    <div style="margin-top:32px;text-align:center;">
+      <a href="#contact" class="btn btn-lg">まずは無料相談する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ⑥ ご相談から進行までの流れ ===== -->
+<section id="flow" class="section-alt">
+  <div class="container">
+    <div class="wf-label">Process Flow</div>
+    <h2 class="section-title">ご相談から進行までの流れ</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-title">ヒアリング</div>
+        <div class="flow-text">今の集客方法、問い合わせの流れ、発信状況、困っていることをお聞きします。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-title">課題整理</div>
+        <div class="flow-text">どこで止まっているのか、何が手間になっているのかを整理します。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-title">ご提案</div>
+        <div class="flow-text">Instagram、LINE、または両方の中から、必要な支援内容をご提案します。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-title">制作・設計</div>
+        <div class="flow-text">必要に応じて、初期構築、導線整備、デザイン制作を進めます。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-title">運用サポート</div>
+        <div class="flow-text">導入後の改善や見直しも継続してご相談いただけます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ⑦ Q&A ===== -->
+<section id="qa">
+  <div class="container">
+    <div class="wf-label">FAQ</div>
+    <h2 class="section-title">よくある質問</h2>
+    <div class="qa-list">
+
+      <div class="qa-item">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <span>LINEもInstagramもまったく詳しくないのですが大丈夫ですか</span>
+        </div>
+        <div class="qa-answer">
+          大丈夫です。詳しい人向けの話ではなく、今の状況に合わせて必要なところから整理します。
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <span>まだ何に困っているかうまく言語化できません</span>
+        </div>
+        <div class="qa-answer">
+          問題ないです。相談の中で、どこが詰まっているのかを一緒に整理します。
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <span>投稿作成やデザイン制作もお願いできますか</span>
+        </div>
+        <div class="qa-answer">
+          対応可能です。必要な範囲に応じてご提案します。
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <span>小さなお店や個人事業でも相談できますか</span>
+        </div>
+        <div class="qa-answer">
+          もちろん可能です。小規模事業者向けの現実的な運用を前提にしています。
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <span>無理にLINEやInstagram導入を勧められることはありますか</span>
+        </div>
+        <div class="qa-answer">
+          ありません。状況によっては、今はやらない方がいいとお伝えすることもあります。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ⑧ 自己紹介 ===== -->
+<section id="about" class="section-alt">
+  <div class="container">
+    <div class="wf-label">About</div>
+    <h2 class="section-title">自己紹介</h2>
+    <div class="about-inner">
+      <div>
+        <div class="wf-label">Photo</div>
+        <div class="img-placeholder about-photo">[ プロフィール写真 ]</div>
+      </div>
+      <div>
+        <div class="about-name">田野井 健</div>
+        <div class="about-name-kana">TANOI KEN</div>
+        <div class="about-text">
+          地元の小規模事業者向けに、Instagramの発信設計やLINE公式アカウントの導線づくり、問い合わせ・予約の流れの整理を行っています。<br><br>
+          見た目を整えるだけでなく、実際に使いやすく、現場で無理なく回せることを大切にしています。<br><br>
+          「何を発信したらいいかわからない」「LINEをどう使えばいいかわからない」<br>
+          そんな整理前の状態からご相談いただけます。<br><br>
+          デザイン制作にも対応しているため、導入から見せ方まで一貫してサポート可能です。
+        </div>
+        <div class="about-tags">
+          <span class="about-tag">Instagram発信設計</span>
+          <span class="about-tag">LINE公式アカウント</span>
+          <span class="about-tag">小規模事業者支援</span>
+          <span class="about-tag">デザイン制作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ⑨ お問い合わせ ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="wf-label" style="color:#777;">Contact</div>
+    <h2 class="section-title">お問い合わせ</h2>
+    <div class="contact-inner">
+
+      <!-- フォーム -->
+      <div>
+        <p class="contact-lead">ご相談やご質問など、下記フォームよりお気軽にご相談ください。</p>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required-badge">必須</span> お名前
+          </label>
+          <input type="text" class="form-input" placeholder="山田 太郎">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required-badge">必須</span> メールアドレス
+          </label>
+          <input type="email" class="form-input" placeholder="example@email.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required-badge">必須</span> お問い合わせの種類
+          </label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option>無料相談（Google Meetのみ）</option>
+            <option>有料相談</option>
+            <option>インスタ・公式LINEのご質問</option>
+            <option>その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="optional-badge">任意</span> お問い合わせ内容
+          </label>
+          <textarea class="form-textarea" placeholder="ご相談内容をご自由にお書きください"></textarea>
+        </div>
+
+        <div class="form-privacy">
+          <a href="#">プライバシーポリシーを開く</a> ／ □ プライバシーポリシーに同意する
+        </div>
+
+        <button type="submit" class="btn btn-white btn-lg">送信する</button>
+      </div>
+
+      <!-- サイドinfo -->
+      <div>
+        <div class="contact-info-box">
+          <div class="contact-info-title">無料相談について</div>
+          <div class="contact-info-item">🕐 所要時間：30分</div>
+          <div class="contact-info-item">📍 形式：Google Meet（オンライン）</div>
+          <div class="contact-info-item">💰 費用：無料</div>
+          <div class="contact-info-item">📋 内容：現状確認・課題整理・方向性ご提案</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom:8px;font-size:14px;color:#888;">LINE・Instagram 活用支援室</p>
+    <p>© 2025 田野井 健. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

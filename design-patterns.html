@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>デザインパターン比較 5案</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f0f0f0; }
+
+    /* ===== 選択ナビ ===== */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #111;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-bar-title {
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      padding: 14px 20px;
+      white-space: nowrap;
+      border-right: 1px solid #333;
+    }
+    .nav-bar a {
+      display: block;
+      padding: 14px 20px;
+      color: #aaa;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      border-right: 1px solid #222;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-bar a:hover { background: #222; color: #fff; }
+
+    /* ===== パターンラベル ===== */
+    .pattern-header {
+      background: #222;
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pattern-num {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: #888;
+      text-transform: uppercase;
+    }
+    .pattern-name {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .pattern-desc {
+      font-size: 12px;
+      color: #aaa;
+      margin-left: auto;
+    }
+    .pattern-wrapper { margin-bottom: 48px; }
+
+    /* ===== ユーティリティ ===== */
+    .flex { display: flex; }
+    .grid { display: grid; }
+
+    /* ============================================================
+       PATTERN 1 : シンプル誠実 × ネイビー × LINEグリーン
+    ============================================================ */
+    .p1 {
+      --bg: #ffffff;
+      --bg2: #f4f7fb;
+      --text: #1a2e4a;
+      --text-muted: #5a7085;
+      --accent: #06C755;
+      --accent-dark: #04a044;
+      --accent2: #1a2e4a;
+      --border: #d5dfe8;
+      --card-bg: #ffffff;
+      --head-bg: #ffffff;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* header */
+    .p1-header {
+      background: var(--head-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p1-logo {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p1-logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .p1-nav { display: flex; gap: 28px; font-size: 13px; color: var(--text-muted); }
+    .p1-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    /* hero */
+    .p1-hero {
+      background: var(--bg2);
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .p1-badge {
+      display: inline-block;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .p1-h1 {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .p1-h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .p1-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+    .p1-cta-group { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .p1-btn-lg {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p1-btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 15px 28px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p1-img {
+      background: var(--border);
+      height: 300px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #aaa;
+    }
+    /* pain */
+    .p1-pain {
+      padding: 72px 40px;
+      background: var(--bg);
+    }
+    .p1-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .p1-section-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+    .p1-pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .p1-pain-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-radius: 0 4px 4px 0;
+    }
+    /* values */
+    .p1-values {
+      background: var(--text);
+      padding: 72px 40px;
+    }
+    .p1-values .p1-section-label { color: var(--accent); }
+    .p1-values .p1-section-title { color: #fff; }
+    .p1-val-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .p1-val-item {
+      padding: 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+    }
+    .p1-val-num { font-size: 28px; font-weight: 900; color: var(--accent); margin-bottom: 12px; }
+    .p1-val-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .p1-val-text { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+    /* ============================================================
+       PATTERN 2 : 温かみ・地域密着 × クリーム × LINEグリーン
+    ============================================================ */
+    .p2 {
+      --bg: #faf7f2;
+      --bg2: #f0ebe0;
+      --text: #3a3226;
+      --text-muted: #7a6e60;
+      --accent: #06C755;
+      --accent-dark: #04a044;
+      --accent2: #f0a500;
+      --border: #e0d8cc;
+      --card-bg: #ffffff;
+      font-family: 'Noto Serif JP', serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .p2-header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p2-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .p2-logo span { color: var(--accent); }
+    .p2-nav { display: flex; gap: 28px; font-size: 12px; color: var(--text-muted); font-family: 'Noto Sans JP', sans-serif; }
+    .p2-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 24px;
+      cursor: pointer;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .p2-hero {
+      background: var(--bg);
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .p2-badge {
+      display: inline-block;
+      background: var(--bg2);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-family: 'Noto Sans JP', sans-serif;
+      letter-spacing: 0.1em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .p2-h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .p2-h1 strong { color: var(--accent); }
+    .p2-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 32px;
+      background: var(--card-bg);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+    }
+    .p2-cta-group { display: flex; gap: 12px; flex-direction: column; width: fit-content; }
+    .p2-btn-lg {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 18px 40px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 32px;
+      cursor: pointer;
+      font-family: 'Noto Sans JP', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p2-btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      padding: 13px 32px;
+      font-size: 13px;
+      border-radius: 32px;
+      cursor: pointer;
+      font-family: 'Noto Sans JP', sans-serif;
+      text-align: center;
+    }
+    .p2-img {
+      background: var(--bg2);
+      height: 280px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #bbb;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .p2-pain {
+      padding: 72px 40px;
+      background: var(--card-bg);
+    }
+    .p2-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 10px;
+    }
+    .p2-section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+    .p2-pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .p2-pain-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      font-size: 14px;
+      color: var(--text);
+      border-radius: 12px;
+      font-family: 'Noto Sans JP', sans-serif;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .p2-pain-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    /* values */
+    .p2-values {
+      background: var(--bg2);
+      padding: 72px 40px;
+    }
+    .p2-val-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .p2-val-item {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .p2-val-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p2-val-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+    .p2-val-text { font-size: 13px; color: var(--text-muted); line-height: 1.8; font-family: 'Noto Sans JP', sans-serif; }
+
+    /* ============================================================
+       PATTERN 3 : ダークヒーロー × モダン × LINEグリーン強調
+    ============================================================ */
+    .p3 {
+      --bg: #ffffff;
+      --bg2: #f6f8fa;
+      --hero-bg: #0d1f2d;
+      --text: #0d1f2d;
+      --text-muted: #6b7c8c;
+      --accent: #06C755;
+      --accent-dark: #04a044;
+      --ig-grad: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+      --border: #e0e6ec;
+      --card-bg: #ffffff;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .p3-header {
+      background: var(--hero-bg);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p3-logo {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p3-logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .p3-nav { display: flex; gap: 28px; font-size: 13px; color: rgba(255,255,255,0.6); }
+    .p3-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p3-hero {
+      background: var(--hero-bg);
+      padding: 96px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .p3-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6,199,85,0.15);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .p3-badge::before { content: '●'; font-size: 8px; }
+    .p3-h1 {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .p3-h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .p3-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+    .p3-cta-group { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .p3-btn-lg {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p3-btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 15px 28px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p3-img {
+      background: rgba(255,255,255,0.05);
+      height: 300px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+    .p3-pain {
+      padding: 72px 40px;
+      background: var(--bg2);
+    }
+    .p3-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .p3-section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+    .p3-pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .p3-pain-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      font-size: 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .p3-pain-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(6,199,85,0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    /* ig strip */
+    .p3-ig-strip {
+      padding: 32px 40px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .p3-ig-bar {
+      height: 4px;
+      flex: 1;
+      background: var(--ig-grad);
+      border-radius: 2px;
+    }
+    .p3-ig-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    /* values */
+    .p3-values { padding: 72px 40px; background: var(--bg); }
+    .p3-val-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .p3-val-item {
+      background: var(--bg2);
+      border-radius: 8px;
+      padding: 24px 20px;
+    }
+    .p3-val-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(6,199,85,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .p3-val-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .p3-val-text { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ============================================================
+       PATTERN 4 : ナチュラルグリーン × セリフ体 × やさしい信頼
+    ============================================================ */
+    .p4 {
+      --bg: #f3f8f4;
+      --bg2: #e8f3eb;
+      --text: #1e3828;
+      --text-muted: #5a7a65;
+      --accent: #06C755;
+      --accent-dark: #048040;
+      --accent2: #b05296;
+      --border: #c8dece;
+      --card-bg: #ffffff;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .p4-header {
+      background: var(--card-bg);
+      border-bottom: 2px solid var(--accent);
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p4-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p4-logo-leaf {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 0 50% 50% 50%;
+      transform: rotate(-45deg);
+    }
+    .p4-nav { display: flex; gap: 28px; font-size: 13px; color: var(--text-muted); }
+    .p4-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p4-hero {
+      background: var(--bg);
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .p4-hero-deco {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      opacity: 0.06;
+      border-radius: 50%;
+      right: -80px;
+      top: -100px;
+    }
+    .p4-badge {
+      display: inline-block;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .p4-h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .p4-h1 strong { color: var(--accent-dark); }
+    .p4-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 36px;
+    }
+    .p4-cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .p4-btn-lg {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p4-btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      padding: 15px 28px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p4-img {
+      background: var(--bg2);
+      height: 280px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #aaa;
+    }
+    .p4-pain {
+      padding: 72px 40px;
+      background: var(--card-bg);
+    }
+    .p4-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+    .p4-section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+    .p4-pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .p4-pain-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      font-size: 14px;
+      color: var(--text);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .p4-pain-icon {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p4-values { background: var(--text); padding: 72px 40px; }
+    .p4-values .p4-section-label { color: var(--accent); }
+    .p4-values .p4-section-title { color: #fff; font-family: 'Noto Serif JP', serif; }
+    .p4-val-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .p4-val-item {
+      border: 1px solid rgba(6,199,85,0.25);
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .p4-val-title { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .p4-val-text { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+    /* ============================================================
+       PATTERN 5 : グラデーション × インスタ × ポップ信頼
+    ============================================================ */
+    .p5 {
+      --bg: #ffffff;
+      --bg2: #fafafa;
+      --text: #1a1a2e;
+      --text-muted: #6b6b8a;
+      --accent: #06C755;
+      --ig-color1: #833AB4;
+      --ig-color2: #C13584;
+      --ig-color3: #F77737;
+      --ig-grad: linear-gradient(135deg, #833AB4 0%, #C13584 50%, #F77737 100%);
+      --border: #e8e8f0;
+      --card-bg: #ffffff;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .p5-header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p5-logo {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p5-logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--ig-grad);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p5-logo-mark-line {
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    .p5-nav { display: flex; gap: 28px; font-size: 13px; color: var(--text-muted); }
+    .p5-btn {
+      background: var(--ig-grad);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 24px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p5-hero {
+      padding: 88px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .p5-hero-bg-deco {
+      position: absolute;
+      inset: 0;
+      background: var(--ig-grad);
+      opacity: 0.04;
+      z-index: 0;
+    }
+    .p5-hero > * { position: relative; z-index: 1; }
+    .p5-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box, var(--ig-grad) border-box;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      color: var(--ig-color1);
+    }
+    .p5-h1 {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .p5-h1 .line-accent { color: var(--accent); }
+    .p5-h1 .ig-accent {
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .p5-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+    .p5-cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .p5-btn-line {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p5-btn-ig {
+      background: var(--ig-grad);
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p5-img-area {
+      position: relative;
+    }
+    .p5-img {
+      background: linear-gradient(135deg, rgba(131,58,180,0.08), rgba(247,119,55,0.08));
+      height: 280px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #bbb;
+    }
+    .p5-img-outer {
+      border-radius: 18px;
+      padding: 2px;
+      background: var(--ig-grad);
+    }
+    .p5-pain {
+      padding: 72px 40px;
+      background: var(--bg2);
+    }
+    .p5-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+    .p5-section-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+    .p5-pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .p5-pain-item {
+      background: var(--card-bg);
+      padding: 20px 24px;
+      font-size: 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .p5-pain-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--ig-grad);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    /* values */
+    .p5-values { background: var(--bg); padding: 72px 40px; }
+    .p5-val-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .p5-val-item {
+      border-radius: 12px;
+      padding: 24px 20px;
+      background: var(--card-bg);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      border-top: 3px solid transparent;
+    }
+    .p5-val-item:nth-child(1) { border-top-color: var(--ig-color1); }
+    .p5-val-item:nth-child(2) { border-top-color: var(--ig-color2); }
+    .p5-val-item:nth-child(3) { border-top-color: var(--accent); }
+    .p5-val-item:nth-child(4) { border-top-color: var(--ig-color3); }
+    .p5-val-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .p5-val-text { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== 選択ボタン ===== */
+    .select-banner {
+      padding: 32px 40px;
+      background: #1a2e4a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .select-banner-text { color: #fff; font-size: 15px; font-weight: 700; }
+    .select-banner-sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 4px; }
+    .select-banner-btn {
+      background: #06C755;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== 上部ナビ ===== -->
+<nav class="nav-bar">
+  <div class="nav-bar-title">デザイン 5パターン比較</div>
+  <a href="#p1">① シンプル誠実</a>
+  <a href="#p2">② 温かみ・地域密着</a>
+  <a href="#p3">③ ダーク・モダン</a>
+  <a href="#p4">④ ナチュラルグリーン</a>
+  <a href="#p5">⑤ グラデーション</a>
+</nav>
+
+<!-- ======================================================
+     PATTERN 1 : シンプル誠実 × ネイビー × LINEグリーン
+====================================================== -->
+<div class="pattern-wrapper" id="p1">
+  <div class="pattern-header">
+    <div>
+      <div class="pattern-num">Pattern 01</div>
+      <div class="pattern-name">シンプル誠実</div>
+    </div>
+    <div class="pattern-desc">ネイビー × LINE グリーン ／ クリーンでプロフェッショナル、最も信頼感が高い王道スタイル</div>
+  </div>
+  <div class="p1">
+    <!-- header -->
+    <div class="p1-header">
+      <div class="p1-logo">
+        <div class="p1-logo-dot"></div>
+        LINE・Instagram 活用支援室
+      </div>
+      <div class="p1-nav">
+        <span>できること</span>
+        <span>料金</span>
+        <span>流れ</span>
+        <span>自己紹介</span>
+      </div>
+      <button class="p1-btn">無料相談する</button>
+    </div>
+    <!-- hero -->
+    <div class="p1-hero">
+      <div>
+        <div class="p1-badge">小規模事業者向け</div>
+        <h1 class="p1-h1">LINE・Instagram<br><em>活用相談</em></h1>
+        <p class="p1-sub">「何を発信していいか分からない」<br>「LINEが何に使えるか分からない」<br><br>そんな状態から、まずは整理するところから一緒に進めます。</p>
+        <div class="p1-cta-group">
+          <button class="p1-btn-lg">無料相談する（30分）</button>
+          <button class="p1-btn-ghost">できることを見る →</button>
+        </div>
+      </div>
+      <div class="p1-img">[ メインビジュアル ]</div>
+    </div>
+    <!-- pain -->
+    <div class="p1-pain">
+      <div class="p1-section-label">Pain Points</div>
+      <h2 class="p1-section-title">こんなお悩みありませんか</h2>
+      <div class="p1-pain-grid">
+        <div class="p1-pain-item">Instagramで何を発信したらいいかわからない</div>
+        <div class="p1-pain-item">投稿しても来店や問い合わせにつながらない</div>
+        <div class="p1-pain-item">LINEが何に使えるかわからない</div>
+        <div class="p1-pain-item">予約や問い合わせ対応がバラバラ</div>
+      </div>
+    </div>
+    <!-- values -->
+    <div class="p1-values">
+      <div class="p1-section-label">Values</div>
+      <h2 class="p1-section-title" style="color:#fff;">大切にしていること</h2>
+      <div class="p1-val-grid">
+        <div class="p1-val-item">
+          <div class="p1-val-num">01</div>
+          <div class="p1-val-title">いきなり機能を勧めない</div>
+          <div class="p1-val-text">まずは今の課題を整理し、必要なものだけを選びます。</div>
+        </div>
+        <div class="p1-val-item">
+          <div class="p1-val-num">02</div>
+          <div class="p1-val-title">続けやすい形を重視</div>
+          <div class="p1-val-text">少人数でも回しやすいことを重視します。</div>
+        </div>
+        <div class="p1-val-item">
+          <div class="p1-val-num">03</div>
+          <div class="p1-val-title">見た目だけで終わらせない</div>
+          <div class="p1-val-text">問い合わせや来店につながる流れまで考えます。</div>
+        </div>
+        <div class="p1-val-item">
+          <div class="p1-val-num">04</div>
+          <div class="p1-val-title">わかりやすい言葉で</div>
+          <div class="p1-val-text">現場で使いやすい形でご提案します。</div>
+        </div>
+      </div>
+    </div>
+    <!-- select -->
+    <div class="select-banner">
+      <div>
+        <div class="select-banner-text">① シンプル誠実 を選ぶ</div>
+        <div class="select-banner-sub">ネイビー × LINE グリーン ／ プロフェッショナルで信頼感抜群の王道スタイル</div>
+      </div>
+      <button class="select-banner-btn">このデザインで進める</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     PATTERN 2 : 温かみ・地域密着
+====================================================== -->
+<div class="pattern-wrapper" id="p2">
+  <div class="pattern-header">
+    <div>
+      <div class="pattern-num">Pattern 02</div>
+      <div class="pattern-name">温かみ・地域密着</div>
+    </div>
+    <div class="pattern-desc">クリーム × LINE グリーン × セリフ体 ／ 親しみやすく地元感のある温かいスタイル</div>
+  </div>
+  <div class="p2">
+    <div class="p2-header">
+      <div class="p2-logo">LINE・Instagram <span>活用支援室</span></div>
+      <div class="p2-nav">
+        <span>できること</span><span>料金</span><span>流れ</span><span>自己紹介</span>
+      </div>
+      <button class="p2-btn">無料相談する</button>
+    </div>
+    <div class="p2-hero">
+      <div>
+        <div class="p2-badge">小規模事業者向け</div>
+        <h1 class="p2-h1">LINE・Instagram<br><strong>活用相談</strong></h1>
+        <p class="p2-sub">
+          「何を発信していいか分からない」「LINEが何に使えるか分からない」<br>
+          そんな状態から、まずは整理するところから一緒に進めます。
+        </p>
+        <div class="p2-cta-group">
+          <button class="p2-btn-lg">✉ 無料相談する（30分）</button>
+          <button class="p2-btn-ghost">できることを見る</button>
+        </div>
+      </div>
+      <div class="p2-img">[ メインビジュアル ]</div>
+    </div>
+    <div class="p2-pain">
+      <div class="p2-section-label">Pain Points</div>
+      <h2 class="p2-section-title">こんなお悩みありませんか</h2>
+      <div class="p2-pain-grid">
+        <div class="p2-pain-item">
+          <div class="p2-pain-icon">!</div>
+          <span>Instagramで何を発信したらいいかわからない</span>
+        </div>
+        <div class="p2-pain-item">
+          <div class="p2-pain-icon">!</div>
+          <span>投稿しても来店や問い合わせにつながらない</span>
+        </div>
+        <div class="p2-pain-item">
+          <div class="p2-pain-icon">!</div>
+          <span>LINEが何に使えるかわからない</span>
+        </div>
+        <div class="p2-pain-item">
+          <div class="p2-pain-icon">!</div>
+          <span>予約や問い合わせ対応がバラバラ</span>
+        </div>
+      </div>
+    </div>
+    <div class="p2-values">
+      <div class="p2-section-label">Values</div>
+      <h2 class="p2-section-title">大切にしていること</h2>
+      <div class="p2-val-grid">
+        <div class="p2-val-item">
+          <div class="p2-val-title"><div class="p2-val-dot"></div>いきなり機能を勧めない</div>
+          <div class="p2-val-text">まずは今の課題を整理し、必要なものだけを選びます。</div>
+        </div>
+        <div class="p2-val-item">
+          <div class="p2-val-title"><div class="p2-val-dot"></div>続けやすい形を重視</div>
+          <div class="p2-val-text">少人数でも回しやすいことを重視します。</div>
+        </div>
+        <div class="p2-val-item">
+          <div class="p2-val-title"><div class="p2-val-dot"></div>見た目だけで終わらせない</div>
+          <div class="p2-val-text">問い合わせや来店につながる流れまで考えます。</div>
+        </div>
+        <div class="p2-val-item">
+          <div class="p2-val-title"><div class="p2-val-dot"></div>わかりやすい言葉で</div>
+          <div class="p2-val-text">現場で使いやすい形でご提案します。</div>
+        </div>
+      </div>
+    </div>
+    <div class="select-banner">
+      <div>
+        <div class="select-banner-text">② 温かみ・地域密着 を選ぶ</div>
+        <div class="select-banner-sub">クリーム × セリフ体 ／ 親しみやすく地元のお店に寄り添う温かいスタイル</div>
+      </div>
+      <button class="select-banner-btn">このデザインで進める</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     PATTERN 3 : ダーク・モダン
+====================================================== -->
+<div class="pattern-wrapper" id="p3">
+  <div class="pattern-header">
+    <div>
+      <div class="pattern-num">Pattern 03</div>
+      <div class="pattern-name">ダーク・モダン</div>
+    </div>
+    <div class="pattern-desc">ダークネイビー × LINE グリーン × Instagramグラデ ／ 力強い信頼感とプレミアム感</div>
+  </div>
+  <div class="p3">
+    <div class="p3-header">
+      <div class="p3-logo">
+        <div class="p3-logo-mark">L</div>
+        LINE・Instagram 活用支援室
+      </div>
+      <div class="p3-nav">
+        <span>できること</span><span>料金</span><span>流れ</span><span>自己紹介</span>
+      </div>
+      <button class="p3-btn">無料相談する</button>
+    </div>
+    <div class="p3-hero">
+      <div>
+        <div class="p3-badge">小規模事業者向け</div>
+        <h1 class="p3-h1">LINE・Instagram<br><em>活用相談</em></h1>
+        <p class="p3-sub">「何を発信していいか分からない」「LINEが何に使えるか分からない」<br>そんな状態から、まずは整理するところから一緒に進めます。</p>
+        <div class="p3-cta-group">
+          <button class="p3-btn-lg">無料相談する（30分）</button>
+          <button class="p3-btn-ghost">できることを見る</button>
+        </div>
+      </div>
+      <div class="p3-img">[ メインビジュアル ]</div>
+    </div>
+    <div class="p3-ig-strip">
+      <div class="p3-ig-bar"></div>
+      <div class="p3-ig-text">LINE と Instagram、どちらにも対応</div>
+      <div class="p3-ig-bar"></div>
+    </div>
+    <div class="p3-pain">
+      <div class="p3-section-label">Pain Points</div>
+      <h2 class="p3-section-title">こんなお悩みありませんか</h2>
+      <div class="p3-pain-grid">
+        <div class="p3-pain-item">
+          <div class="p3-pain-num">01</div>
+          <span>Instagramで何を発信したらいいかわからない</span>
+        </div>
+        <div class="p3-pain-item">
+          <div class="p3-pain-num">02</div>
+          <span>投稿しても来店や問い合わせにつながらない</span>
+        </div>
+        <div class="p3-pain-item">
+          <div class="p3-pain-num">03</div>
+          <span>LINEが何に使えるかわからない</span>
+        </div>
+        <div class="p3-pain-item">
+          <div class="p3-pain-num">04</div>
+          <span>予約や問い合わせ対応がバラバラ</span>
+        </div>
+      </div>
+    </div>
+    <div class="p3-values">
+      <div class="p3-section-label">Values</div>
+      <h2 class="p3-section-title">大切にしていること</h2>
+      <div class="p3-val-grid">
+        <div class="p3-val-item">
+          <div class="p3-val-icon">🚫</div>
+          <div class="p3-val-title">いきなり機能を勧めない</div>
+          <div class="p3-val-text">まずは今の課題を整理し、必要なものだけを選びます。</div>
+        </div>
+        <div class="p3-val-item">
+          <div class="p3-val-icon">🔄</div>
+          <div class="p3-val-title">続けやすい形を重視</div>
+          <div class="p3-val-text">少人数でも回しやすいことを重視します。</div>
+        </div>
+        <div class="p3-val-item">
+          <div class="p3-val-icon">🎯</div>
+          <div class="p3-val-title">見た目だけで終わらせない</div>
+          <div class="p3-val-text">問い合わせや来店につながる流れまで考えます。</div>
+        </div>
+        <div class="p3-val-item">
+          <div class="p3-val-icon">💬</div>
+          <div class="p3-val-title">わかりやすい言葉で</div>
+          <div class="p3-val-text">現場で使いやすい形でご提案します。</div>
+        </div>
+      </div>
+    </div>
+    <div class="select-banner">
+      <div>
+        <div class="select-banner-text">③ ダーク・モダン を選ぶ</div>
+        <div class="select-banner-sub">ダークネイビー × LINE グリーン ／ 力強い信頼感とプレミアム感のあるスタイル</div>
+      </div>
+      <button class="select-banner-btn">このデザインで進める</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     PATTERN 4 : ナチュラルグリーン
+====================================================== -->
+<div class="pattern-wrapper" id="p4">
+  <div class="pattern-header">
+    <div>
+      <div class="pattern-num">Pattern 04</div>
+      <div class="pattern-name">ナチュラルグリーン</div>
+    </div>
+    <div class="pattern-desc">ライトグリーン × セリフ体 × やさしい色合い ／ 穏やかで親しみやすい安心感</div>
+  </div>
+  <div class="p4">
+    <div class="p4-header">
+      <div class="p4-logo">
+        <div class="p4-logo-leaf"></div>
+        LINE・Instagram 活用支援室
+      </div>
+      <div class="p4-nav">
+        <span>できること</span><span>料金</span><span>流れ</span><span>自己紹介</span>
+      </div>
+      <button class="p4-btn">無料相談する</button>
+    </div>
+    <div class="p4-hero">
+      <div class="p4-hero-deco"></div>
+      <div>
+        <div class="p4-badge">小規模事業者向け</div>
+        <h1 class="p4-h1">LINE・Instagram<br><strong>活用相談</strong></h1>
+        <p class="p4-sub">「何を発信していいか分からない」「LINEが何に使えるか分からない」<br><br>そんな状態から、まずは整理するところから一緒に進めます。</p>
+        <div class="p4-cta-group">
+          <button class="p4-btn-lg">無料相談する（30分）</button>
+          <button class="p4-btn-ghost">できることを見る</button>
+        </div>
+      </div>
+      <div class="p4-img">[ メインビジュアル ]</div>
+    </div>
+    <div class="p4-pain">
+      <div class="p4-section-label">Pain Points</div>
+      <h2 class="p4-section-title">こんなお悩みありませんか</h2>
+      <div class="p4-pain-grid">
+        <div class="p4-pain-item">
+          <div class="p4-pain-icon">?</div>
+          <span>Instagramで何を発信したらいいかわからない</span>
+        </div>
+        <div class="p4-pain-item">
+          <div class="p4-pain-icon">?</div>
+          <span>投稿しても来店や問い合わせにつながらない</span>
+        </div>
+        <div class="p4-pain-item">
+          <div class="p4-pain-icon">?</div>
+          <span>LINEが何に使えるかわからない</span>
+        </div>
+        <div class="p4-pain-item">
+          <div class="p4-pain-icon">?</div>
+          <span>予約や問い合わせ対応がバラバラ</span>
+        </div>
+      </div>
+    </div>
+    <div class="p4-values">
+      <div class="p4-section-label">Values</div>
+      <h2 class="p4-section-title">大切にしていること</h2>
+      <div class="p4-val-grid">
+        <div class="p4-val-item">
+          <div class="p4-val-title">いきなり機能を勧めない</div>
+          <div class="p4-val-text">まずは今の課題を整理し、必要なものだけを選びます。</div>
+        </div>
+        <div class="p4-val-item">
+          <div class="p4-val-title">続けやすい形を重視</div>
+          <div class="p4-val-text">少人数でも回しやすいことを重視します。</div>
+        </div>
+        <div class="p4-val-item">
+          <div class="p4-val-title">見た目だけで終わらせない</div>
+          <div class="p4-val-text">問い合わせや来店につながる流れまで考えます。</div>
+        </div>
+        <div class="p4-val-item">
+          <div class="p4-val-title">わかりやすい言葉で</div>
+          <div class="p4-val-text">現場で使いやすい形でご提案します。</div>
+        </div>
+      </div>
+    </div>
+    <div class="select-banner">
+      <div>
+        <div class="select-banner-text">④ ナチュラルグリーン を選ぶ</div>
+        <div class="select-banner-sub">ライトグリーン × セリフ体 ／ 穏やかで親しみやすい安心感のあるスタイル</div>
+      </div>
+      <button class="select-banner-btn">このデザインで進める</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     PATTERN 5 : グラデーション × インスタ
+====================================================== -->
+<div class="pattern-wrapper" id="p5">
+  <div class="pattern-header">
+    <div>
+      <div class="pattern-num">Pattern 05</div>
+      <div class="pattern-name">グラデーション・ポップ</div>
+    </div>
+    <div class="pattern-desc">Instagram グラデ × LINE グリーン ／ 活気があり SNS ネイティブなモダンスタイル</div>
+  </div>
+  <div class="p5">
+    <div class="p5-header">
+      <div class="p5-logo">
+        <div class="p5-logo-mark"><div class="p5-logo-mark-line"></div></div>
+        LINE・Instagram 活用支援室
+      </div>
+      <div class="p5-nav">
+        <span>できること</span><span>料金</span><span>流れ</span><span>自己紹介</span>
+      </div>
+      <button class="p5-btn">無料相談する</button>
+    </div>
+    <div class="p5-hero">
+      <div class="p5-hero-bg-deco"></div>
+      <div>
+        <div class="p5-badge">小規模事業者向け</div>
+        <h1 class="p5-h1">
+          <span class="line-accent">LINE</span>・<span class="ig-accent">Instagram</span><br>活用相談
+        </h1>
+        <p class="p5-sub">「何を発信していいか分からない」「LINEが何に使えるか分からない」<br>そんな状態から、まずは整理するところから一緒に進めます。</p>
+        <div class="p5-cta-group">
+          <button class="p5-btn-line">✉ LINE で相談（無料）</button>
+          <button class="p5-btn-ig">Instagram を見る</button>
+        </div>
+      </div>
+      <div class="p5-img-outer">
+        <div class="p5-img">[ メインビジュアル ]</div>
+      </div>
+    </div>
+    <div class="p5-pain">
+      <div class="p5-section-label">PAIN POINTS</div>
+      <h2 class="p5-section-title">こんなお悩みありませんか</h2>
+      <div class="p5-pain-grid">
+        <div class="p5-pain-item">
+          <div class="p5-pain-icon">?</div>
+          <span>Instagramで何を発信したらいいかわからない</span>
+        </div>
+        <div class="p5-pain-item">
+          <div class="p5-pain-icon">?</div>
+          <span>投稿しても来店や問い合わせにつながらない</span>
+        </div>
+        <div class="p5-pain-item">
+          <div class="p5-pain-icon">?</div>
+          <span>LINEが何に使えるかわからない</span>
+        </div>
+        <div class="p5-pain-item">
+          <div class="p5-pain-icon">?</div>
+          <span>予約や問い合わせ対応がバラバラ</span>
+        </div>
+      </div>
+    </div>
+    <div class="p5-values">
+      <div class="p5-section-label">VALUES</div>
+      <h2 class="p5-section-title">大切にしていること</h2>
+      <div class="p5-val-grid">
+        <div class="p5-val-item">
+          <div class="p5-val-title">いきなり機能を勧めない</div>
+          <div class="p5-val-text">まずは今の課題を整理し、必要なものだけを選びます。</div>
+        </div>
+        <div class="p5-val-item">
+          <div class="p5-val-title">続けやすい形を重視</div>
+          <div class="p5-val-text">少人数でも回しやすいことを重視します。</div>
+        </div>
+        <div class="p5-val-item">
+          <div class="p5-val-title">見た目だけで終わらせない</div>
+          <div class="p5-val-text">問い合わせや来店につながる流れまで考えます。</div>
+        </div>
+        <div class="p5-val-item">
+          <div class="p5-val-title">わかりやすい言葉で</div>
+          <div class="p5-val-text">現場で使いやすい形でご提案します。</div>
+        </div>
+      </div>
+    </div>
+    <div class="select-banner">
+      <div>
+        <div class="select-banner-text">⑤ グラデーション・ポップ を選ぶ</div>
+        <div class="select-banner-sub">Instagram グラデ × LINE グリーン ／ 活気ある SNS ネイティブなモダンスタイル</div>
+      </div>
+      <button class="select-banner-btn">このデザインで進める</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
